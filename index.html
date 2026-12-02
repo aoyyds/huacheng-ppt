@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="话成 PPT：一句话想法，六步做成一份能拿出去讲的 PPT">
-<title>话成 PPT · 六步流水线</title>
+<meta name="description" content="话成：六步做成一份 PPT；或上传参考图，生成一张黑白速稿">
+<title>话成 · PPT 流水线 + 速稿</title>
 <style>
   :root{
     --bg:#f6f7f9; --card:#ffffff; --ink:#1d2129; --mut:#697077;
@@ -113,6 +113,14 @@
   .fixrow{display:grid; grid-template-columns:70px 1fr; gap:8px; margin-top:14px}
   .fixrow .btn{grid-column:1 / -1}
 
+  .tabs{display:flex; gap:8px; justify-content:center; margin-top:12px}
+  .tab{
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+    font-size:14.5px; font-weight:600; padding:8px 16px; border-radius:99px; cursor:pointer; font-family:inherit;
+  }
+  .tab.on{background:var(--acc); border-color:var(--acc); color:#fff}
+  [hidden]{display:none !important}
+
   footer{margin-top:26px; text-align:center}
   .motto{color:var(--mut); font-size:13.5px; margin:0 0 10px}
   .reset{border:none; background:none; color:var(--mut); font-size:12.5px; text-decoration:underline; cursor:pointer; font-family:inherit}
@@ -134,11 +142,17 @@
 <div class="wrap">
 
 <header>
-  <h1>话成 PPT</h1>
+  <h1>话成</h1>
+  <div class="tabs">
+    <button class="tab on" id="tab-ppt">PPT 六步流水线</button>
+    <button class="tab" id="tab-sketch">速稿 · 黑白稿</button>
+  </div>
+</header>
+
+<div id="view-ppt">
   <p class="sub">一句话想法 → 一份能拿出去讲的 PPT · 六步流水线</p>
   <div class="prog-wrap"><div class="bar" id="bar"></div></div>
   <p class="ptext" id="ptext">已完成 0 / 6</p>
-</header>
 
 <!-- ============ 第 1 步 ============ -->
 <section class="step" id="s1">
@@ -287,6 +301,55 @@
   <p class="accept"><b>验收</b>：六项全勾，最终版已保存。</p>
 </section>
 
+</div>
+
+<div id="view-sketch" hidden>
+  <p class="sub">一张参考图 → 一张黑白速稿 · 图片版，不是 PPT</p>
+  <div class="prog-wrap"><div class="bar" id="skbar"></div></div>
+  <p class="ptext" id="sktext">已完成 0 / 2</p>
+
+  <section class="step" id="k1">
+    <div class="shead">
+      <span class="no">1</span>
+      <h2>传参考图</h2>
+      <label class="mark"><input type="checkbox" id="dsk1"><span>完成</span></label>
+    </div>
+    <p class="goal">目标：把参考版式图喂给一个「能看图」的 AI。</p>
+    <div class="pick">
+      <a class="ai" href="https://www.doubao.com" target="_blank" rel="noopener"><b>豆包</b><span>doubao.com</span></a>
+      <a class="ai" href="https://chatgpt.com" target="_blank" rel="noopener"><b>ChatGPT</b><span>chatgpt.com</span></a>
+      <a class="ai" href="https://gemini.google.com" target="_blank" rel="noopener"><b>Gemini</b><span>gemini.google.com</span></a>
+      <a class="ai" href="https://kimi.moonshot.cn" target="_blank" rel="noopener"><b>Kimi</b><span>kimi.moonshot.cn</span></a>
+    </div>
+    <ol class="how">
+      <li>挑一个能看图的 AI 新开对话（豆包 / ChatGPT / Gemini / Kimi 都行）。</li>
+      <li>点输入框旁的「＋ / 回形针」，<b>先把参考图传上去</b>。</li>
+      <li>补一句：「这是我要模仿的版式，先别开始做。」</li>
+    </ol>
+    <p class="accept"><b>验收</b>：AI 能说出参考图的大概布局（几块、哪里是标题、哪里放图）。</p>
+  </section>
+
+  <section class="step" id="k2">
+    <div class="shead">
+      <span class="no">2</span>
+      <h2>生成黑白速稿</h2>
+      <label class="mark"><input type="checkbox" id="dsk2"><span>完成</span></label>
+    </div>
+    <p class="goal">目标：AI 模仿参考图版式，输出一张黑、白、灰的速稿图。</p>
+    <p class="hint">提示词是固定的：<b>只把第一行【主题】改成你的</b>，其余不动，直接发送。</p>
+    <textarea id="out-sketch" style="min-height:210px"></textarea>
+    <div class="btns"><button class="btn" id="copy-sketch">复制速稿提示词</button></div>
+    <ol class="how">
+      <li>复制 → 粘到<b>同一个对话</b> → 发送。</li>
+      <li>AI 出图后检查两点：是不是只有黑白灰？构图是不是和参考图对得上？</li>
+      <li>不满意就追加一句，例：「正文块改成三栏」「标题再大一点」。</li>
+      <li>满意就保存：<b>手机长按图片 → 保存；电脑右键 → 图片另存为</b>。</li>
+    </ol>
+    <p class="hint">想换风格：把要求第 2 条「手绘线框草图」改成「铅笔素描」「工程线框图」等。想让速稿带整段文字：删掉第 4、5 条。</p>
+    <p class="accept"><b>验收</b>：已保存一张黑白灰速稿图，构图与参考图一致。</p>
+  </section>
+</div>
+
 <footer>
   <p class="motto">先想清楚，再让它干活；改，永远比重做快。</p>
   <button class="reset" id="reset">重置全部进度</button>
@@ -297,18 +360,30 @@
 
 <script>
 const KEY = 'ppflow-v1';
+const SKETCH_PROMPT = '你是一名版式设计师。我上传了一张参考图片，请模仿它的版式，为下面这个主题生成一张「黑白速稿」（输出一张图片）。\n'
+  + '主题：【填写：这张速稿要表达什么，例：HME 汇报的封面页】\n'
+  + '\n硬性要求：\n'
+  + '1. 画面只用黑、白、灰三种颜色，不出现任何彩色。\n'
+  + '2. 风格：手绘线框草图（wireframe sketch），像设计师动笔画的布局初稿。\n'
+  + '3. 布局严格对齐参考图：分区位置、标题与正文位置、图文比例、留白节奏都照参考图来。\n'
+  + '4. 大标题直接写真实文字；正文块用线框 + 一行小字示意（如「要点 ×3」），不排整段文字。\n'
+  + '5. 图片/图表位置用带斜线的灰框占位，框内标注放什么图（如「分子结构示意图」）。\n'
+  + '6. 画幅 16:9 横版（需要竖版时把本条改成 9:16）。\n'
+  + '7. 只输出这一张速稿图片，不要输出其他文字。';
 let S;
 try {
   S = Object.assign(
     { done:[false,false,false,false,false,false], ai:null,
       checks:[false,false,false,false,false,false],
-      form:{ topic:'', aud:'', pages:'12', style:'简洁学术' }, outline:'' },
+      form:{ topic:'', aud:'', pages:'12', style:'简洁学术' }, outline:'',
+      sk:[false,false], tab:'ppt', sketch:'' },
     JSON.parse(localStorage.getItem(KEY) || '{}')
   );
 } catch(e) {
   S = { done:[false,false,false,false,false,false], ai:null,
         checks:[false,false,false,false,false,false],
-        form:{ topic:'', aud:'', pages:'12', style:'简洁学术' }, outline:'' };
+        form:{ topic:'', aud:'', pages:'12', style:'简洁学术' }, outline:'',
+        sk:[false,false], tab:'ppt', sketch:'' };
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function $(id){ return document.getElementById(id); }
@@ -388,8 +463,18 @@ function render(){
   const n = S.done.filter(Boolean).length;
   $('bar').style.width = (n / 6 * 100) + '%';
   $('ptext').textContent = '已完成 ' + n + ' / 6';
-  document.querySelectorAll('.step').forEach((s, i) =>
+  document.querySelectorAll('#view-ppt .step').forEach((s, i) =>
     s.classList.toggle('done-st', !!S.done[i]));
+  $('view-ppt').hidden = (S.tab !== 'ppt');
+  $('view-sketch').hidden = (S.tab !== 'sketch');
+  $('tab-ppt').classList.toggle('on', S.tab === 'ppt');
+  $('tab-sketch').classList.toggle('on', S.tab === 'sketch');
+  if (!$('out-sketch').value && S.sketch) $('out-sketch').value = S.sketch;
+  if (!$('out-sketch').value) $('out-sketch').value = SKETCH_PROMPT;
+  for (let i = 1; i <= 2; i++) $('dsk' + i).checked = !!S.sk[i-1];
+  const m = S.sk.filter(Boolean).length;
+  $('skbar').style.width = (m / 2 * 100) + '%';
+  $('sktext').textContent = '已完成 ' + m + ' / 2';
 }
 
 /* ---------- 事件 ---------- */
@@ -399,6 +484,11 @@ for (let i = 1; i <= 6; i++) {
 }
 document.querySelectorAll('.ai').forEach(a =>
   a.addEventListener('click', () => { S.ai = a.dataset.ai; save(); render(); }));
+
+$('tab-ppt').addEventListener('click', () => { S.tab = 'ppt'; save(); render(); });
+$('tab-sketch').addEventListener('click', () => { S.tab = 'sketch'; save(); render(); });
+for (let i = 1; i <= 2; i++)
+  $('dsk' + i).addEventListener('change', e => { S.sk[i-1] = e.target.checked; save(); render(); });
 
 ['f-topic','f-aud','f-pages','f-style'].forEach(id =>
   $(id).addEventListener('input', () => {
@@ -427,6 +517,12 @@ $('copy-fix').addEventListener('click', e => {
   const w = $('fix-what').value.trim();
   if (!p || !w) { toast('先填页码和改成什么'); return; }
   copyText('请修改第 ' + p + ' 页：' + w + '\n改完这一页后，给我更新后的预览。', e.target);
+});
+$('out-sketch').addEventListener('input', () => { S.sketch = $('out-sketch').value; save(); });
+$('copy-sketch').addEventListener('click', e => {
+  const t = $('out-sketch').value.trim();
+  if (!t) { toast('提示词是空的'); return; }
+  copyText(t, e.target);
 });
 $('reset').addEventListener('click', () => {
   if (confirm('确定清空全部进度和填写内容？')) {
