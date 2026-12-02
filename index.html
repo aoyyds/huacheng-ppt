@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="话成 PPT：一句话想法，六步做成一份能拿出去讲的 PPT">
+<title>话成 PPT · 六步流水线</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1d2129; --mut:#697077;
+    --acc:#4f46e5; --acc-soft:#eef0ff; --ok:#16a34a; --line:#e5e7eb;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#111417; --card:#1a1e22; --ink:#e8eaed; --mut:#9aa1a9;
+      --acc:#818cf8; --acc-soft:#232733; --ok:#4ade80; --line:#2a2e33;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.65;
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:20px 14px 56px}
+
+  header{text-align:center; padding:6px 0 2px}
+  header h1{font-size:26px; margin:0; letter-spacing:1px}
+  header .sub{color:var(--mut); font-size:14px; margin:6px 0 14px}
+  .prog-wrap{background:var(--acc-soft); border-radius:99px; height:8px; overflow:hidden}
+  .bar{height:100%; width:0%; background:var(--acc); border-radius:99px; transition:width .3s}
+  .ptext{color:var(--mut); font-size:13px; margin-top:6px}
+
+  .step{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:16px 16px 14px; margin-top:16px;
+  }
+  .step.done-st{border-color:var(--ok)}
+  .step.done-st .no{background:var(--ok)}
+  .shead{display:flex; align-items:center; gap:10px}
+  .no{
+    flex:none; width:30px; height:30px; border-radius:50%;
+    background:var(--acc); color:#fff; font-weight:700; font-size:15px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .shead h2{flex:1; font-size:17px; margin:0; line-height:1.3}
+  .mark{
+    flex:none; display:flex; align-items:center; gap:5px;
+    color:var(--mut); font-size:13px; cursor:pointer; user-select:none;
+  }
+  .mark input{width:17px; height:17px; accent-color:var(--ok)}
+
+  .goal{font-size:14px; color:var(--mut); margin:10px 0 4px}
+  .accept{
+    font-size:13.5px; margin:12px 0 0; padding:8px 10px;
+    background:var(--acc-soft); border-radius:10px; color:var(--ink);
+  }
+  .accept b{color:var(--acc)}
+  .hint{font-size:13.5px; color:var(--mut); margin:10px 0 0}
+
+  .how{margin:10px 0 0; padding-left:20px; font-size:14.5px}
+  .how li{margin:6px 0}
+  .how b{color:var(--acc)}
+
+  .pick{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+  .ai{
+    display:block; text-decoration:none; color:var(--ink);
+    border:1.5px solid var(--line); border-radius:12px; padding:12px;
+    text-align:center; transition:border-color .15s;
+  }
+  .ai b{display:block; font-size:16px}
+  .ai span{display:block; font-size:12px; color:var(--mut); margin-top:3px}
+  .ai i{display:none; font-style:normal; font-size:12px; color:var(--ok); margin-top:4px; font-weight:700}
+  .ai.sel{border-color:var(--ok)}
+  .ai.sel i{display:block}
+
+  details{margin-top:12px; font-size:14px}
+  summary{cursor:pointer; color:var(--mut)}
+  .links{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+  .links a{
+    display:block; text-decoration:none; color:var(--ink);
+    border:1px solid var(--line); border-radius:10px; padding:8px 10px; font-size:14px; font-weight:600;
+  }
+  .links a span{display:block; font-size:11.5px; color:var(--mut); font-weight:400; margin-top:2px}
+
+  .form{display:grid; gap:10px; margin-top:12px}
+  .form label{font-size:13.5px; color:var(--mut); display:grid; gap:4px}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  input[type=text], input[type=number], input:not([type]), select, textarea{
+    width:100%; padding:9px 11px; font-size:15px; color:var(--ink);
+    background:var(--bg); border:1px solid var(--line); border-radius:10px;
+    font-family:inherit; outline:none;
+  }
+  input:focus, select:focus, textarea:focus{border-color:var(--acc)}
+  textarea{min-height:150px; resize:vertical; line-height:1.6}
+
+  .btns{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+  .btn{
+    border:none; background:var(--acc); color:#fff; font-size:15px; font-weight:600;
+    padding:10px 18px; border-radius:10px; cursor:pointer; font-family:inherit;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:var(--acc-soft); color:var(--acc)}
+  .btn.okflash{background:var(--ok)}
+
+  .checks{display:grid; gap:8px; margin-top:12px}
+  .checks label{
+    display:flex; gap:9px; align-items:flex-start; font-size:14.5px;
+    border:1px solid var(--line); border-radius:10px; padding:9px 11px; cursor:pointer;
+  }
+  .checks input{width:17px; height:17px; accent-color:var(--ok); flex:none; margin-top:3px}
+
+  .fixrow{display:grid; grid-template-columns:70px 1fr; gap:8px; margin-top:14px}
+  .fixrow .btn{grid-column:1 / -1}
+
+  footer{margin-top:26px; text-align:center}
+  .motto{color:var(--mut); font-size:13.5px; margin:0 0 10px}
+  .reset{border:none; background:none; color:var(--mut); font-size:12.5px; text-decoration:underline; cursor:pointer; font-family:inherit}
+
+  #toast{
+    position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:var(--bg); padding:9px 18px; border-radius:99px;
+    font-size:14px; opacity:0; pointer-events:none; transition:all .25s; z-index:9;
+  }
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:480px){
+    header h1{font-size:23px}
+    .fixrow{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>话成 PPT</h1>
+  <p class="sub">一句话想法 → 一份能拿出去讲的 PPT · 六步流水线</p>
+  <div class="prog-wrap"><div class="bar" id="bar"></div></div>
+  <p class="ptext" id="ptext">已完成 0 / 6</p>
+</header>
+
+<!-- ============ 第 1 步 ============ -->
+<section class="step" id="s1">
+  <div class="shead">
+    <span class="no">1</span>
+    <h2>选一个 AI 开聊</h2>
+    <label class="mark"><input type="checkbox" id="d1"><span>完成</span></label>
+  </div>
+  <p class="goal">目标：选一个 AI 当「策划」，帮你想大纲。ChatGPT 和 DeepSeek 二选一就行。</p>
+  <div class="pick">
+    <a class="ai" data-ai="chatgpt" href="https://chatgpt.com" target="_blank" rel="noopener">
+      <b>ChatGPT</b><span>chatgpt.com · 综合能力强</span><i>✓ 已选它</i>
+    </a>
+    <a class="ai" data-ai="deepseek" href="https://chat.deepseek.com" target="_blank" rel="noopener">
+      <b>DeepSeek</b><span>chat.deepseek.com · 中文好</span><i>✓ 已选它</i>
+    </a>
+  </div>
+  <p class="hint">点哪个卡片就打开哪个、也选哪个；用它的目的是下一步生成大纲。做 PPT 本体交给豆包（第 3 步）。</p>
+  <details>
+    <summary>更多 AI 入口（可选）</summary>
+    <div class="links">
+      <a href="https://www.doubao.com" target="_blank" rel="noopener">豆包<span>doubao.com · 第 3 步也用它</span></a>
+      <a href="https://kimi.moonshot.cn" target="_blank" rel="noopener">Kimi<span>kimi.moonshot.cn · 长文档强</span></a>
+      <a href="https://tongyi.aliyun.com" target="_blank" rel="noopener">通义千问<span>tongyi.aliyun.com</span></a>
+      <a href="https://yiyan.baidu.com" target="_blank" rel="noopener">文心一言<span>yiyan.baidu.com</span></a>
+      <a href="https://chatglm.cn" target="_blank" rel="noopener">智谱清言<span>chatglm.cn</span></a>
+      <a href="https://yuanbao.tencent.com" target="_blank" rel="noopener">腾讯元宝<span>yuanbao.tencent.com</span></a>
+      <a href="https://claude.ai" target="_blank" rel="noopener">Claude<span>claude.ai</span></a>
+      <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini<span>gemini.google.com</span></a>
+    </div>
+  </details>
+  <p class="accept"><b>验收</b>：已打开并登录一个 AI 的新对话，输入框能用。</p>
+</section>
+
+<!-- ============ 第 2 步 ============ -->
+<section class="step" id="s2">
+  <div class="shead">
+    <span class="no">2</span>
+    <h2>对话设计 · 生成大纲</h2>
+    <label class="mark"><input type="checkbox" id="d2"><span>完成</span></label>
+  </div>
+  <p class="goal">目标：拿到一份「每页有文字 + 每页有配图方案」的完整大纲。填四个空，生成提示词。</p>
+  <div class="form">
+    <label>主题<input type="text" id="f-topic" placeholder="例：HME——把分子读成『词』"></label>
+    <div class="row2">
+      <label>受众<input type="text" id="f-aud" placeholder="例：老师同学"></label>
+      <label>页数<input type="number" id="f-pages" min="5" max="30" value="12"></label>
+    </div>
+    <label>风格
+      <select id="f-style">
+        <option>简洁学术</option>
+        <option>商务汇报</option>
+        <option>活泼科普</option>
+        <option>科技深色</option>
+      </select>
+    </label>
+  </div>
+  <div class="btns">
+    <button class="btn" id="gen">① 生成提示词</button>
+    <button class="btn ghost" id="copy-outline">② 复制提示词</button>
+  </div>
+  <textarea id="out-outline" placeholder="点「生成提示词」，这里出现完整提示词；复制后粘到第 1 步打开的 AI 里发送。"></textarea>
+  <ol class="how">
+    <li>复制提示词 → 粘到第 1 步的 AI → 发送。</li>
+    <li>AI 回大纲后逐页检查：<b>每页必须带「配图方案」</b>（用什么形式、画什么、放哪里）。</li>
+    <li>不满意就追问，例：「第 3 页配图改成流程图，画『分子 → 词 → 向量』的过程」。</li>
+    <li>满意后，<b>把整份大纲复制下来</b>，粘到第 3 步的框里。</li>
+  </ol>
+  <p class="accept"><b>验收</b>：大纲每一页都配有「配图方案」，你闭上眼能想出每页的画面。</p>
+</section>
+
+<!-- ============ 第 3 步 ============ -->
+<section class="step" id="s3">
+  <div class="shead">
+    <span class="no">3</span>
+    <h2>导入豆包 PPT 工作流</h2>
+    <label class="mark"><input type="checkbox" id="d3"><span>完成</span></label>
+  </div>
+  <p class="goal">目标：把大纲交给豆包，变成 PPT 初稿。</p>
+  <ol class="how">
+    <li>打开 <a href="https://www.doubao.com" target="_blank" rel="noopener">豆包 doubao.com</a>（手机 App 一样）并登录。</li>
+    <li>对豆包说「<b>帮我做一份 PPT</b>」，或在功能里找「AI 做 PPT / PPT 生成」入口。</li>
+    <li>把大纲粘进下面的框 → 点「复制豆包指令」→ 回豆包发送。</li>
+  </ol>
+  <textarea id="paste-outline" placeholder="把第 2 步 AI 给的大纲整段粘贴到这里（也可以粘你自己写的大纲）"></textarea>
+  <div class="btns"><button class="btn" id="copy-doubao">复制豆包指令（自动带上大纲）</button></div>
+  <p class="hint">第 3 步和第 4 步不分先后，可以同时准备。</p>
+  <p class="accept"><b>验收</b>：豆包开始生成 PPT 预览，页数和你的大纲一致。</p>
+</section>
+
+<!-- ============ 第 4 步 ============ -->
+<section class="step" id="s4">
+  <div class="shead">
+    <span class="no">4</span>
+    <h2>把模板发给豆包</h2>
+    <label class="mark"><input type="checkbox" id="d4"><span>完成</span></label>
+  </div>
+  <p class="goal">目标：让 PPT 长在你想要的版式上（配色、字体、排版都向模板看齐）。</p>
+  <ol class="how">
+    <li>准备模板文件：学校 / 公司的模板，或网上下载的 .pptx。</li>
+    <li>在<b>同一个豆包对话</b>里，点输入框旁的「＋ / 回形针」上传模板。</li>
+    <li>点下面按钮复制指令，发出去。</li>
+  </ol>
+  <div class="btns"><button class="btn ghost" id="copy-tpl">复制模板指令</button></div>
+  <p class="accept"><b>验收</b>：豆包确认收到模板，新生成的预览在配色版式上向模板靠。</p>
+</section>
+
+<!-- ============ 第 5 步 ============ -->
+<section class="step" id="s5">
+  <div class="shead">
+    <span class="no">5</span>
+    <h2>导出 PPT</h2>
+    <label class="mark"><input type="checkbox" id="d5"><span>完成</span></label>
+  </div>
+  <p class="goal">目标：拿到 .pptx 文件。</p>
+  <ol class="how">
+    <li>预览里逐页翻一遍：有没有跑题页、字太多的页。</li>
+    <li>小毛病先不管——<b>先导出，改永远比重做快</b>。</li>
+    <li>点「下载 / 导出 PPT」，存到一个好找的地方。</li>
+  </ol>
+  <p class="accept"><b>验收</b>：文件下载成功，用 WPS / Office 打开不报错，页数正确。</p>
+</section>
+
+<!-- ============ 第 6 步 ============ -->
+<section class="step" id="s6">
+  <div class="shead">
+    <span class="no">6</span>
+    <h2>微调</h2>
+    <label class="mark"><input type="checkbox" id="d6"><span>完成</span></label>
+  </div>
+  <p class="goal">目标：从「能看」到「拿得出手」。下面六项，勾完为止。</p>
+  <div class="checks">
+    <label><input type="checkbox" id="c1"><span>错别字、标点全部过了一遍</span></label>
+    <label><input type="checkbox" id="c2"><span>数字核对无误，示例数据已标注</span></label>
+    <label><input type="checkbox" id="c3"><span>每页配图和文字对得上，不跑题</span></label>
+    <label><input type="checkbox" id="c4"><span>字体、字号、配色全篇统一</span></label>
+    <label><input type="checkbox" id="c5"><span>目录页码和实际页对齐</span></label>
+    <label><input type="checkbox" id="c6"><span>最终版已导出，并另存了一份原稿</span></label>
+  </div>
+  <div class="fixrow">
+    <input type="number" id="fix-page" min="1" placeholder="第几页">
+    <input type="text" id="fix-what" placeholder="改成什么，例：标题改为……，配图换成流程图">
+    <button class="btn ghost" id="copy-fix">复制修改指令</button>
+  </div>
+  <p class="hint">一次改一页、发一条指令；豆包改完给你预览，确认了再改下一页。</p>
+  <p class="accept"><b>验收</b>：六项全勾，最终版已保存。</p>
+</section>
+
+<footer>
+  <p class="motto">先想清楚，再让它干活；改，永远比重做快。</p>
+  <button class="reset" id="reset">重置全部进度</button>
+</footer>
+
+</div>
+<div id="toast"></div>
+
+<script>
+const KEY = 'ppflow-v1';
+let S;
+try {
+  S = Object.assign(
+    { done:[false,false,false,false,false,false], ai:null,
+      checks:[false,false,false,false,false,false],
+      form:{ topic:'', aud:'', pages:'12', style:'简洁学术' }, outline:'' },
+    JSON.parse(localStorage.getItem(KEY) || '{}')
+  );
+} catch(e) {
+  S = { done:[false,false,false,false,false,false], ai:null,
+        checks:[false,false,false,false,false,false],
+        form:{ topic:'', aud:'', pages:'12', style:'简洁学术' }, outline:'' };
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function $(id){ return document.getElementById(id); }
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(()=>t.classList.remove('show'), 1600);
+}
+async function copyText(text, btn){
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch(e){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand('copy');
+      ta.remove();
+    } catch(e2){ ok = false; }
+  }
+  if (ok) { flash(btn); toast('已复制，去粘贴'); }
+  else toast('复制失败，请长按文本手动复制');
+}
+function flash(btn){
+  const o = btn.textContent;
+  btn.textContent = '已复制 ✓';
+  btn.classList.add('okflash');
+  setTimeout(()=>{ btn.textContent = o; btn.classList.remove('okflash'); }, 1400);
+}
+
+/* ---------- 提示词模板 ---------- */
+function buildOutline(){
+  const t = $('f-topic').value.trim() || '（请在此写清主题）';
+  const a = $('f-aud').value.trim() || '老师同学';
+  const p = $('f-pages').value.trim() || '12';
+  const st = $('f-style').value;
+  return '你是一名资深 PPT 策划。请为我生成一份 PPT 的完整大纲。\n'
+    + '主题：' + t + '\n'
+    + '受众：' + a + '\n'
+    + '页数：' + p + ' 页左右\n'
+    + '风格：' + st + '\n'
+    + '\n硬性要求：\n'
+    + '1. 按页输出：每页 = 页码 + 标题 + 正文要点（3~5 条，每条不超过 20 字）。\n'
+    + '2. 每页必须给「配图方案」：写明用什么形式（示意图 / 流程图 / 数据图表 / 实景照片 / 图标组合）、画什么内容、放在页面什么位置。做到文字和图一一对应。\n'
+    + '3. 第 1 页是封面（含一句副标题），最后一页是总结页。\n'
+    + '4. 出现数字时标注来源，没有来源就标「示例数据」。\n'
+    + '5. 只输出大纲，先不要生成 PPT。';
+}
+function buildDoubao(outline){
+  return '请根据下面这份大纲，帮我生成一份 PPT。\n'
+    + '要求：\n'
+    + '1. 严格按大纲的页序与标题制作；每页文字精炼，不要整段搬运。\n'
+    + '2. 每页配图按大纲里的「配图方案」执行；没有合适实图时，用图表 / 图形 / 图标表达。\n'
+    + '3. 整体风格统一，标题与正文层级清晰。\n'
+    + '4. 先生成全部页面预览，等我确认后再导出。\n'
+    + '\n—— 大纲 ——\n'
+    + outline;
+}
+const TPL_MSG = '我上传了一份 PPT 模板。请参照它的配色、字体和版式，重新套用刚才生成的这份 PPT；内容与页序保持不变，改完后给我更新预览。';
+
+/* ---------- 渲染 ---------- */
+function render(){
+  for (let i = 1; i <= 6; i++) $('d' + i).checked = !!S.done[i-1];
+  for (let i = 1; i <= 6; i++) $('c' + i).checked = !!S.checks[i-1];
+  document.querySelectorAll('.ai').forEach(a =>
+    a.classList.toggle('sel', S.ai === a.dataset.ai));
+  $('f-topic').value = S.form.topic || '';
+  $('f-aud').value   = S.form.aud || '';
+  $('f-pages').value = S.form.pages || '12';
+  $('f-style').value = S.form.style || '简洁学术';
+  $('out-outline').value   = S.outline || '';
+  $('paste-outline').value = S.outline || '';
+  const n = S.done.filter(Boolean).length;
+  $('bar').style.width = (n / 6 * 100) + '%';
+  $('ptext').textContent = '已完成 ' + n + ' / 6';
+  document.querySelectorAll('.step').forEach((s, i) =>
+    s.classList.toggle('done-st', !!S.done[i]));
+}
+
+/* ---------- 事件 ---------- */
+for (let i = 1; i <= 6; i++) {
+  $('d' + i).addEventListener('change', e => { S.done[i-1] = e.target.checked; save(); render(); });
+  $('c' + i).addEventListener('change', e => { S.checks[i-1] = e.target.checked; save(); });
+}
+document.querySelectorAll('.ai').forEach(a =>
+  a.addEventListener('click', () => { S.ai = a.dataset.ai; save(); render(); }));
+
+['f-topic','f-aud','f-pages','f-style'].forEach(id =>
+  $(id).addEventListener('input', () => {
+    S.form = { topic: $('f-topic').value, aud: $('f-aud').value,
+               pages: $('f-pages').value, style: $('f-style').value };
+    save();
+  }));
+
+$('gen').addEventListener('click', () => {
+  S.outline = buildOutline();
+  save(); render();
+  toast('提示词已生成，点「② 复制提示词」');
+});
+$('copy-outline').addEventListener('click', e => copyText($('out-outline').value.trim() || buildOutline(), e.target));
+$('out-outline').addEventListener('input', () => { S.outline = $('out-outline').value; save(); });
+$('paste-outline').addEventListener('input', () => { S.outline = $('paste-outline').value; save(); });
+
+$('copy-doubao').addEventListener('click', e => {
+  const o = $('paste-outline').value.trim();
+  if (!o) { toast('先把大纲粘进上面的框'); return; }
+  copyText(buildDoubao(o), e.target);
+});
+$('copy-tpl').addEventListener('click', e => copyText(TPL_MSG, e.target));
+$('copy-fix').addEventListener('click', e => {
+  const p = $('fix-page').value.trim();
+  const w = $('fix-what').value.trim();
+  if (!p || !w) { toast('先填页码和改成什么'); return; }
+  copyText('请修改第 ' + p + ' 页：' + w + '\n改完这一页后，给我更新后的预览。', e.target);
+});
+$('reset').addEventListener('click', () => {
+  if (confirm('确定清空全部进度和填写内容？')) {
+    localStorage.removeItem(KEY);
+    location.reload();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
